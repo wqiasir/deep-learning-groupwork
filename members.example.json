@@ -1,0 +1,6 @@
+{
+  "members": [
+    {"student_id": "学号", "name": "姓名", "contribution": "本人承担的具体工作"},
+    {"student_id": "学号", "name": "姓名", "contribution": "本人承担的具体工作"}
+  ]
+}

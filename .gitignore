@@ -1,0 +1,13 @@
+/depth_data/
+/outputs/
+/model.pt
+/train.log
+/report.pdf
+/source.png
+/demo.gif
+/demo_camera.json
+/members.json
+/评测报告.txt
+/videos/
+__pycache__/
+.venv/

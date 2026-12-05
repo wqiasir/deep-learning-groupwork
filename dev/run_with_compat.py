@@ -36,6 +36,18 @@ if not hasattr(Path, 'is_relative_to'):
 
     Path.is_relative_to = _is_relative_to
 
+# tarfile.extractall(filter=...) 是 Python 3.12 API；3.8 下忽略该参数。
+import tarfile
+
+if 'filter' not in tarfile.TarFile.extractall.__doc__ if tarfile.TarFile.extractall.__doc__ else True:
+    _orig_extractall = tarfile.TarFile.extractall
+
+    def _extractall(self, *args, **kwargs):
+        kwargs.pop('filter', None)
+        return _orig_extractall(self, *args, **kwargs)
+
+    tarfile.TarFile.extractall = _extractall
+
 root = str(Path(__file__).resolve().parent.parent)
 sys.path.insert(0, root)
 script = Path(sys.argv[1]).resolve()
